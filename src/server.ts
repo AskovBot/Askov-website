@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { serveStatic } from "./static.js";
+import { serveStatic, sendNotFound } from "./static.js";
 import { pageDefs } from "./pages.js";
 import { capabilitiesFor } from "./data/capabilities.js";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "./i18n/index.js";
@@ -19,6 +19,42 @@ const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
   es: "Español",
 };
+
+const CRAWLER_TOKENS = [
+  "googlebot",
+  "bingbot",
+  "slurp",
+  "duckduckbot",
+  "baiduspider",
+  "yandexbot",
+  "sogou",
+  "exabot",
+  "facebot",
+  "facebookexternalhit",
+  "twitterbot",
+  "linkedinbot",
+  "applebot",
+  "semrushbot",
+  "ahrefsbot",
+  "mj12bot",
+  "dotbot",
+  "petalbot",
+  "bytespider",
+  "gptbot",
+  "chatgpt-user",
+  "claudebot",
+  "anthropic-ai",
+  "perplexitybot",
+  "ccbot",
+  "omgili",
+  "ia_archiver",
+];
+
+/** True when the request comes from a crawler/bot (the ones robots.txt targets). */
+function isCrawler(request: IncomingMessage): boolean {
+  const userAgent = (request.headers["user-agent"] ?? "").toLowerCase();
+  return CRAWLER_TOKENS.some((token) => userAgent.includes(token));
+}
 
 function uptimeSeconds(): number {
   return Math.floor(process.uptime());
@@ -73,6 +109,11 @@ const server = createServer((request: IncomingMessage, response: ServerResponse)
   const pathname = decodeURIComponent(url.pathname);
 
   if (pathname.startsWith("/api/")) {
+    // Crawlers get the 404 page instead of the API (robots.txt also disallows /api/).
+    if (isCrawler(request)) {
+      sendNotFound(distDir, pathname, response);
+      return;
+    }
     if (request.method !== "GET") {
       sendJson(response, 405, { error: "Method not allowed" });
       return;

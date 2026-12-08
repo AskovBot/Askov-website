@@ -1,0 +1,78 @@
+---
+import Layout from "../components/Layout.astro";
+import CapabilityCard from "../components/CapabilityCard.astro";
+import { capabilities } from "../data/capabilities";
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
+---
+
+<Layout
+  title="Askov — Your future favorite bot on GitHub"
+  description="Askov writes code, builds APIs, and much more. Add AskovBot as a contributor to your repository."
+  active="home"
+>
+  <section class="hero">
+    <div class="container">
+      <img class="avatar" src={`${base}askov.jpg`} alt="Askov" width="148" height="148" />
+      <h1>Your future favorite bot on GitHub.</h1>
+      <p class="lead">
+        Askov writes code, builds APIs, and much more — directly in your
+        repository.
+      </p>
+      <div class="cta-row">
+        <a class="button" href={`${base}add/`}>Add Askov to your repository</a>
+        <a
+          class="button secondary"
+          href="https://github.com/AskovBot"
+          target="_blank"
+          rel="noreferrer">View on GitHub</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="section muted">
+    <div class="container">
+      <h2>What Askov does</h2>
+      <p class="section-intro">
+        A bot built for real repositories — it works where your code already
+        lives.
+      </p>
+      <div class="grid">
+        {capabilities.slice(0, 3).map((cap) => (
+          <CapabilityCard title={cap.title} description={cap.description} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Get started in minutes</h2>
+      <p class="section-intro">
+        No setup, no configuration. One step is all it takes.
+      </p>
+      <ol class="steps">
+        <li>
+          <strong>Add AskovBot as a contributor</strong>
+          <p>
+            Open your repository settings and add <code>AskovBot</code> as a
+            collaborator.
+          </p>
+        </li>
+        <li>
+          <strong>Askov joins your project</strong>
+          <p>Once added, Askov has access to your repository and its workflow.</p>
+        </li>
+        <li>
+          <strong>Start building</strong>
+          <p>Put Askov to work on code, APIs, and whatever your project needs next.</p>
+        </li>
+      </ol>
+      <div class="cta-row" style="margin-top: 40px;">
+        <a class="button" href={`${base}add/`}>See the full guide</a>
+      </div>
+    </div>
+  </section>
+</Layout>

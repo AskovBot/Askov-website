@@ -1,0 +1,44 @@
+---
+import Layout from "../components/Layout.astro";
+import CapabilityCard from "../components/CapabilityCard.astro";
+import { capabilities } from "../data/capabilities";
+---
+
+<Layout
+  title="Capabilities"
+  description="What Askov can do for your repository: write code, build APIs, and much more."
+  active="features"
+>
+  <section class="section">
+    <div class="container">
+      <h2>Capabilities</h2>
+      <p class="section-intro">
+        Askov is built to be useful from day one — and to keep up as your
+        project grows.
+      </p>
+      <div class="grid">
+        {capabilities.map((cap) => (
+          <CapabilityCard title={cap.title} description={cap.description} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section muted">
+    <div class="container">
+      <h2>Built for GitHub</h2>
+      <p class="section-intro">
+        Askov lives on GitHub and works inside your repositories — no external
+        dashboards, no extra tooling to learn.
+      </p>
+      <div class="cta-row">
+        <a
+          class="button"
+          href="https://github.com/AskovBot"
+          target="_blank"
+          rel="noreferrer">Visit Askov on GitHub</a
+        >
+      </div>
+    </div>
+  </section>
+</Layout>

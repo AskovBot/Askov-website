@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  active?: "home" | "features" | "add";
+}
+
+const { title, description, active } = Astro.props;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c0c10" />
+    <link rel="icon" type="image/jpeg" href={`${base}askov.jpg`} />
+    <title>{title} — Askov</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href={`${base}`}>
+          <img src={`${base}askov.jpg`} alt="Askov" width="36" height="36" />
+          <span>Askov</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href={`${base}`} class={active === "home" ? "active" : undefined}>Home</a>
+          <a href={`${base}features/`} class={active === "features" ? "active" : undefined}>Capabilities</a>
+          <a href={`${base}add/`} class={active === "add" ? "active" : undefined}>Add Askov</a>
+          <a href="https://github.com/AskovBot" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <span>Askov — Your future favorite bot on GitHub.</span>
+        <span>
+          <a href="https://github.com/AskovBot">GitHub</a>
+          {" · "}
+          <a href="https://github.com/AskovBot/Askov-website">Website source</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  @import "../styles/global.css";
+</style>

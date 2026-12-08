@@ -33,15 +33,15 @@ export const es: LocaleStrings = {
   home: {
     title: "Askov — Tu futuro bot favorito en GitHub",
     description:
-      "Askov escribe código, crea APIs y mucho más. Añade AskovBot como colaborador de tu repositorio.",
+      "Askov escribe código, crea APIs y mucho más. Instala la GitHub App de Askov en tus repositorios.",
     whatTitle: "Qué hace Askov",
     whatIntro: "Un bot creado para repositorios reales — trabaja donde ya vive tu código.",
     getStartedTitle: "Empieza en minutos",
     getStartedIntro: "Sin configuración, sin complicaciones. Solo hace falta un paso.",
     steps: [
       {
-        title: "Añade AskovBot como colaborador",
-        text: "Abre la configuración de tu repositorio y añade AskovBot como colaborador.",
+        title: "Instala la GitHub App de Askov",
+        text: "Abre la página de instalación y elige los repositorios donde debe trabajar Askov.",
       },
       {
         title: "Askov se une a tu proyecto",
@@ -54,7 +54,7 @@ export const es: LocaleStrings = {
     ],
     seeGuide: "Ver la guía completa",
     ctaTitle: "Trae Askov a tu repositorio",
-    ctaText: "Añade AskovBot como colaborador y deja que se ponga a trabajar en tu código.",
+    ctaText: "Instala la GitHub App de Askov y deja que se ponga a trabajar en tu código.",
   },
   features: {
     title: "Funcionalidades",
@@ -66,32 +66,32 @@ export const es: LocaleStrings = {
       "Askov vive en GitHub y trabaja dentro de tus repositorios — sin paneles externos ni herramientas nuevas que aprender.",
     visitGithub: "Visitar Askov en GitHub",
     ctaTitle: "Pon a Askov a trabajar",
-    ctaText: "Añade AskovBot como colaborador y empieza a crear.",
+    ctaText: "Instala la GitHub App de Askov y empieza a crear.",
   },
   add: {
     title: "Añadir Askov",
-    description: "Cómo añadir AskovBot como colaborador de tu repositorio de GitHub, paso a paso.",
+    description: "Cómo instalar la GitHub App de Askov en tus repositorios, paso a paso.",
     heading: "Añadir Askov a tu repositorio",
-    intro: "Añadir Askov lleva menos de un minuto. Solo necesitas acceso a la configuración de tu repositorio.",
+    intro: "Añadir Askov lleva menos de un minuto. Instala la GitHub App en los repositorios donde quieres que trabaje.",
     steps: [
       {
-        title: "Abre tu repositorio en GitHub",
-        text: "Ve al repositorio donde quieres que trabaje Askov.",
+        title: "Abre la página de instalación",
+        text: "Haz clic en el botón de abajo para abrir la página de instalación de la App de Askov en GitHub.",
       },
       {
-        title: "Ve a Settings y luego a Collaborators",
-        text: "En la barra lateral del repositorio, abre Settings y luego Collaborators.",
+        title: "Elige tus repositorios",
+        text: "Elige la cuenta y los repositorios donde debe trabajar Askov y confirma la instalación.",
       },
       {
-        title: "Añade AskovBot",
-        text: "Haz clic en Add people, busca AskovBot, selecciónalo y confirma la invitación.",
+        title: "Configura Askov (opcional)",
+        text: "Añade un askov.yml a tu repositorio para elegir comandos, idioma y etiquetas.",
       },
       {
         title: "Listo",
-        text: "Una vez aceptada la invitación, Askov forma parte de tu repositorio y está listo para trabajar.",
+        text: "Askov está instalado y listo para trabajar — menciona @askovbot en un issue o pull request para empezar.",
       },
     ],
-    visitGithub: "Visitar Askov en GitHub",
+    visitGithub: "Instalar Askov en GitHub",
     ctaTitle: "¿Preguntas sobre cómo añadir Askov?",
     ctaText: "Consulta la documentación y las preguntas frecuentes para ver el paso a paso completo.",
     ctaButton: "Leer la documentación",
@@ -102,7 +102,7 @@ export const es: LocaleStrings = {
     heading: "Documentación",
     intro: "Todo lo que necesitas para poner a Askov a trabajar en tu repositorio.",
     ctaTitle: "¿Listo para añadir Askov?",
-    ctaText: "Solo hace falta un paso — añade AskovBot como colaborador de tu repositorio.",
+    ctaText: "Solo hace falta un paso — instala la GitHub App de Askov en tus repositorios.",
   },
   faq: {
     title: "FAQ",
@@ -157,7 +157,7 @@ export const es: LocaleStrings = {
     {
       title: "Trabajar en tu repositorio",
       description:
-        "Askov trabaja directamente donde vive tu código. Añádelo como colaborador y pasará a formar parte del flujo de trabajo de tu proyecto.",
+        "Askov trabaja directamente donde vive tu código. Instala la GitHub App y pasará a formar parte del flujo de trabajo de tu proyecto.",
     },
     {
       title: "Y mucho más",
@@ -170,13 +170,13 @@ export const es: LocaleStrings = {
       id: "getting-started",
       title: "Primeros pasos",
       paragraphs: [
-        "Añadir Askov a tu proyecto lleva menos de un minuto. Solo necesitas acceso a la configuración de tu repositorio.",
+        "Añadir Askov a tu proyecto lleva menos de un minuto. Instala la GitHub App en los repositorios donde quieres que trabaje.",
       ],
       bullets: [
-        "Abre tu repositorio en GitHub.",
-        "Ve a Settings y luego a Collaborators.",
-        "Haz clic en Add people, busca AskovBot y confirma la invitación.",
-        "Una vez aceptada la invitación, Askov forma parte de tu repositorio y está listo para trabajar.",
+        "Abre la página de instalación de la App de Askov.",
+        "Elige la cuenta y los repositorios donde debe trabajar Askov.",
+        "Confirma la instalación.",
+        "Askov está instalado y listo para trabajar.",
       ],
     },
     {
@@ -184,7 +184,7 @@ export const es: LocaleStrings = {
       title: "Cómo funciona Askov",
       paragraphs: [
         "Askov vive en GitHub y trabaja dentro de tus repositorios. No hay paneles externos ni herramientas nuevas que aprender — trabaja donde ya vive tu código.",
-        "Una vez añadido como colaborador, Askov participa en el flujo de trabajo de tu proyecto: escribe código, crea APIs y se adapta a lo que tu repositorio necesite.",
+        "Una vez instalado, Askov participa en el flujo de trabajo de tu proyecto: escribe código, crea APIs y se adapta a lo que tu repositorio necesite.",
       ],
     },
     {
@@ -196,7 +196,7 @@ export const es: LocaleStrings = {
       bullets: [
         "Escribir código — código listo para producción, con el estilo y las convenciones que tu proyecto ya usa.",
         "Crear APIs — de endpoints a integraciones, diseñadas para tu stack y tu modelo de datos.",
-        "Trabajar en tu repositorio — directamente donde vive tu código, como colaborador del proyecto.",
+        "Trabajar en tu repositorio — directamente donde vive tu código, como una GitHub App instalada en el proyecto.",
         "Y mucho más — el código y las APIs son solo el principio.",
       ],
     },
@@ -215,11 +215,11 @@ export const es: LocaleStrings = {
     {
       question: "¿Cómo añado Askov a mi repositorio?",
       answer:
-        "Abre tu repositorio en GitHub, ve a Settings y luego a Collaborators, haz clic en Add people, busca AskovBot y confirma la invitación. Una vez aceptada, Askov forma parte de tu repositorio.",
+        "Abre la página de instalación de la App de Askov, elige los repositorios donde debe trabajar Askov y confirma la instalación. Una vez instalado, Askov está listo para trabajar en tus repositorios.",
     },
     {
       question: "¿Askov necesita alguna configuración?",
-      answer: "Ninguna configuración. Añadir AskovBot como colaborador es el único paso.",
+      answer: "Ninguna configuración. Instalar la GitHub App de Askov es el único paso.",
     },
     {
       question: "¿Dónde puedo encontrar a Askov en GitHub?",

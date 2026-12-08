@@ -30,7 +30,7 @@ export const page: PageDef = {
       <div class="cta-row" style="margin-top: 40px;">
         <a
           class="button"
-          href="https://github.com/AskovBot"
+          href="https://github.com/apps/askovbot/installations/new"
           target="_blank"
           rel="noreferrer">${add.visitGithub}</a
         >

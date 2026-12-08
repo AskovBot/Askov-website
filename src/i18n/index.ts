@@ -11,6 +11,9 @@ export type Locale = "en" | "pt-br" | "es";
 
 export const LOCALES: Locale[] = ["en", "pt-br", "es"];
 
+/** Default locale of the site. The root tree (/, /features/, ...) is pt-br. */
+export const DEFAULT_LOCALE: Locale = "pt-br";
+
 export interface ChangelogEntry {
   version: string;
   date: string;
@@ -142,14 +145,15 @@ export function stringsFor(locale: Locale): LocaleStrings {
 
 /**
  * Render context of a page: which locale it is in, and whether it lives
- * under /language/<locale>/ (true) or in the root English tree (false).
+ * under /language/<locale>/ (true) or in the root tree (false). The root
+ * tree is the default locale (pt-br).
  */
 export interface PageContext {
   locale: Locale;
   localized: boolean;
 }
 
-export const ROOT_CONTEXT: PageContext = { locale: "en", localized: false };
+export const ROOT_CONTEXT: PageContext = { locale: DEFAULT_LOCALE, localized: false };
 
 export function localizedContext(locale: Locale): PageContext {
   return { locale, localized: true };

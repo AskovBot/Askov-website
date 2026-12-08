@@ -6,6 +6,7 @@ import { absoluteUrl, loadConfig, type SiteConfig } from "./site.js";
 import { layout } from "./components/layout.js";
 import { pageDefs, type PageDef } from "./pages.js";
 import {
+  DEFAULT_LOCALE,
   localizedContext,
   LOCALES,
   ROOT_CONTEXT,
@@ -57,8 +58,13 @@ function expandPages(): RenderedPage[] {
 }
 
 function sitemapXml(config: SiteConfig, rendered: RenderedPage[]): string {
+  // Only canonical URLs: /language/pt-br/ pages are duplicates of the
+  // root pt-br pages and are left out.
   const urls = rendered
-    .filter((page) => page.def.sitemap)
+    .filter(
+      (page) =>
+        page.def.sitemap && !(page.ctx.localized && page.ctx.locale === DEFAULT_LOCALE),
+    )
     .map(
       (page) => `  <url>
     <loc>${absoluteUrl(config, page.route)}</loc>
@@ -73,12 +79,25 @@ ${urls}
 `;
 }
 
-function robotsTxt(config: SiteConfig): string {
-  return `User-agent: *
+/**
+ * Resolve the sitemap URL in the robots.txt copied from public/ into dist/.
+ * Falls back to writing the file from scratch when public/robots.txt is
+ * missing, so dist/robots.txt is always correct for the configured site.
+ */
+function writeRobotsTxt(config: SiteConfig): void {
+  const robotsPath = join(distDir, "robots.txt");
+  const sitemapUrl = absoluteUrl(config, "sitemap.xml");
+  let content: string;
+  try {
+    content = readFileSync(robotsPath, "utf-8").replace("__SITEMAP_URL__", sitemapUrl);
+  } catch {
+    content = `User-agent: *
 Allow: /
 
-Sitemap: ${absoluteUrl(config, "sitemap.xml")}
+Sitemap: ${sitemapUrl}
 `;
+  }
+  writeFileSync(robotsPath, content);
 }
 
 export async function buildSite(): Promise<void> {
@@ -101,7 +120,7 @@ export async function buildSite(): Promise<void> {
     writeFileSync(outPath, html);
   }
   writeFileSync(join(distDir, "sitemap.xml"), sitemapXml(config, rendered));
-  writeFileSync(join(distDir, "robots.txt"), robotsTxt(config));
+  writeRobotsTxt(config);
   console.log(`Built ${rendered.length} pages into ${distDir}`);
   console.log(`Site: ${config.siteUrl}${config.base}`);
 }

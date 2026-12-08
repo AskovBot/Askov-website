@@ -58,7 +58,7 @@ SITE_URL=https://askov-website.vercel.app BASE_PATH=/ npm run build
 
 ## Pages
 
-- `/` — Home
+- `/` — Home (in Portuguese)
 - `/features/` — Capabilities
 - `/add/` — How to add Askov to your repository
 - `/docs/` — Documentation
@@ -67,24 +67,100 @@ SITE_URL=https://askov-website.vercel.app BASE_PATH=/ npm run build
 
 ## Languages
 
-The site is published in three languages: English (`en`), Portuguese
-(`pt-br`) and Spanish (`es`). The root pages (`/`, `/features/`, ...) are
-the English version. Every page also exists under `/language/<locale>/`,
-for example `/language/pt-br/` (home in Portuguese),
-`/language/pt-br/features/` and `/language/es/docs/`.
+The site is published in three languages: Portuguese (`pt-br`), English
+(`en`) and Spanish (`es`). **Portuguese is the default language: the root
+pages (`/`, `/features/`, ...) are the pt-br version.** Every page also
+exists under `/language/<locale>/`, for example `/language/en/` (home in
+English), `/language/pt-br/features/` and `/language/es/docs/`.
 
 - Dictionaries live in `src/i18n/` (`en.ts`, `pt-br.ts`, `es.ts`) with the
-  registry and URL helpers in `src/i18n/index.ts`. The English dictionary
-  holds the canonical copy; the other two are translations of it.
-- `src/build.ts` renders every page in the root English tree and in all
+  registry and URL helpers in `src/i18n/index.ts`. The default locale is
+  `DEFAULT_LOCALE` (`"pt-br"`); the pt-br dictionary holds the canonical
+  copy and the other two are translations of it.
+- `src/build.ts` renders every page in the root pt-br tree and in all
   three localized trees (28 pages). Components take the page context and
   the dictionary, so no component is duplicated per language.
 - The header has a language switcher (EN | PT-BR | ES) that links to the
-  same page in the other languages.
-- Each page carries its own `lang` attribute, a localized canonical URL
-  and `hreflang` links to every version (`en`, `pt-BR`, `es`) plus
-  `x-default` pointing at the root English page. The generated
-  `sitemap.xml` lists all localized URLs.
+  same page in the other languages. From the root (pt-br) it links to
+  `/language/en/...` and `/language/es/...`; from a localized tree, the
+  PT-BR link goes back to the root page.
+- SEO: the root page is the canonical pt-br version, so every pt-br page
+  (root and `/language/pt-br/`) uses the root URL as its canonical.
+  Each page carries its own `lang` attribute and `hreflang` links to
+  every version (`en` → `/language/en/...`, `pt-BR` → root,
+  `es` → `/language/es/...`) plus `x-default` pointing at the root page.
+  The generated `sitemap.xml` lists only canonical URLs (18: root pt-br
+  + en + es); `/language/pt-br/` pages are left out because they
+  duplicate the root pages.
+
+## Backend and API
+
+`src/server.ts` is a small backend in TypeScript (Node only, no new
+dependencies) that serves the static front-end from `dist/` and an API on
+the same server. It does not rebuild the site: run `npm run build` first,
+or use `npm start`, which builds for local serving and then starts the
+server.
+
+```sh
+npm start
+# or, with a custom port:
+PORT=8080 npm start
+```
+
+The server listens on `PORT` (default 3000) and serves the site at
+http://localhost:3000/.
+
+### API endpoints
+
+- `GET /api/status` — name, version, uptime, available locales, default
+  locale and page counts.
+- `GET /api/capabilities` — the real capability list, the same as
+  `/features/` (pt-br by default; `?locale=en` or `?locale=es` for the
+  other languages).
+- `GET /api/locales` — the three locales with their name and route.
+- `GET /api/health` — `{ "status": "ok", ... }`.
+
+Example:
+
+```sh
+curl http://localhost:3000/api/status
+```
+
+```json
+{
+  "name": "Askov",
+  "version": "0.1.0",
+  "status": "ok",
+  "uptimeSeconds": 42,
+  "defaultLocale": "pt-br",
+  "locales": ["en", "pt-br", "es"],
+  "pages": 7,
+  "renderedPages": 28
+}
+```
+
+Unknown paths return the 404 page (the one matching the requested
+locale when it exists), and unknown `/api/` paths return a JSON 404.
+Non-GET requests to `/api/` return 405.
+
+The backend is for running where Node is available. The GitHub Pages
+workflow and the static Vercel deploy are unchanged and serve only the
+static files from `dist/` — they do not run this backend, and no
+automatic backend deploy is set up.
+
+## robots.txt
+
+`public/robots.txt` allows crawling of the whole site and points at the
+sitemap. The build resolves the `__SITEMAP_URL__` placeholder to the
+sitemap URL of the configured environment, so `dist/robots.txt` is
+correct on both GitHub Pages and Vercel:
+
+```
+User-agent: *
+Allow: /
+
+Sitemap: https://askovbot.github.io/Askov-website/sitemap.xml
+```
 
 ## Design and motion
 
@@ -105,6 +181,8 @@ for example `/language/pt-br/` (home in Portuguese),
 src/
   build.ts      Static site generator (Vite CSS build + HTML pages)
   dev.ts        Dev server with rebuild on change
+  server.ts     Backend: serves dist/ and the /api/* endpoints
+  static.ts     Shared static-file serving (MIME, 404 page)
   site.ts       Site config from SITE_URL/BASE_PATH, URL helpers
   pages.ts      Page registry
   pages/        Home, Capabilities, Add, Docs, FAQ, Changelog, 404
@@ -113,7 +191,7 @@ src/
   data/         capabilities, faq, docs (locale-aware getters)
   i18n/         en, pt-br and es dictionaries, locale registry
   styles/       global.css
-public/         askov.jpg, favicon.svg, vercel.json
+public/         askov.jpg, favicon.svg, vercel.json, robots.txt
 vite.config.ts  Vite build (CSS entry, public dir, manifest)
 .github/
   workflows/    deploy.yml — automatic deploy to GitHub Pages

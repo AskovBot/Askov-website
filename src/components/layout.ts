@@ -1,5 +1,6 @@
 import { absoluteUrl, baseUrl, escapeHtml, type NavPage, type SiteConfig } from "../site.js";
 import {
+  DEFAULT_LOCALE,
   localeLabels,
   localeRoute,
   localeUrl,
@@ -17,11 +18,15 @@ export function languageSwitcher(
   strings: LocaleStrings,
 ): string {
   const items = LOCALES.map((locale: Locale) => {
-    const isCurrent = locale === ctx.locale && (ctx.localized || locale === "en");
+    const isCurrent = locale === ctx.locale && (ctx.localized || locale === DEFAULT_LOCALE);
     if (isCurrent) {
       return `<span class="active" aria-current="true">${localeLabels[locale]}</span>`;
     }
-    const href = baseUrl(config, `language/${locale}/${route}`);
+    // The default locale (pt-br) lives at the root; the others under /language/<locale>/.
+    const href =
+      locale === DEFAULT_LOCALE
+        ? baseUrl(config, route)
+        : baseUrl(config, `language/${locale}/${route}`);
     return `<a href="${href}" hreflang="${stringsFor(locale).hreflang}">${localeLabels[locale]}</a>`;
   }).join("\n      ");
   return `<div class="lang-switcher" role="group" aria-label="${escapeHtml(strings.switcherLabel)}">
@@ -141,13 +146,19 @@ export function layout(config: SiteConfig, options: LayoutOptions): string {
   const { ctx } = options;
   const strings = stringsFor(ctx.locale);
   const fullTitle = `${options.title} — Askov`;
-  const canonical = absoluteUrl(config, localeRoute(ctx, options.route));
+  // The root tree is the canonical pt-br version: every pt-br page
+  // (root or /language/pt-br/) has the root URL as its canonical.
+  const canonicalRoute =
+    ctx.locale === DEFAULT_LOCALE ? options.route : localeRoute(ctx, options.route);
+  const canonical = absoluteUrl(config, canonicalRoute);
   const ogImage = `${config.siteUrl}${config.base}askov.jpg`;
   const title = escapeHtml(fullTitle);
   const description = escapeHtml(options.description);
+  // hreflang points at the canonical URL of each language version; the
+  // root pt-br page is the x-default version.
   const alternates = [
-    { hreflang: "en", href: absoluteUrl(config, options.route) },
-    { hreflang: "pt-BR", href: absoluteUrl(config, `language/pt-br/${options.route}`) },
+    { hreflang: "en", href: absoluteUrl(config, `language/en/${options.route}`) },
+    { hreflang: "pt-BR", href: absoluteUrl(config, options.route) },
     { hreflang: "es", href: absoluteUrl(config, `language/es/${options.route}`) },
     { hreflang: "x-default", href: absoluteUrl(config, options.route) },
   ]

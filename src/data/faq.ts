@@ -32,6 +32,6 @@ export const faqItems: FaqItem[] = [
   {
     question: "What is this website built with?",
     answer:
-      "The website is built with Astro and TypeScript, and ships with a dependency-free Java API service that serves the same status and capability data shown here.",
+      "The website is built with TypeScript and Vite.",
   },
 ];

@@ -1,16 +1,19 @@
----
-import BaseLayout from "../layouts/BaseLayout.astro";
-import FeatureGrid from "../components/FeatureGrid.astro";
-import CallToAction from "../components/CallToAction.astro";
-import { capabilities } from "../data/capabilities";
----
+import type { Page } from "../pages.js";
+import type { SiteConfig } from "../site.js";
+import { featureGrid } from "../components/featureGrid.js";
+import { callToAction } from "../components/callToAction.js";
+import { capabilities } from "../data/capabilities.js";
 
-<BaseLayout
-  title="Capabilities"
-  description="What Askov can do for your repository: write code, build APIs, and much more."
-  active="features"
->
-  <section class="page-header">
+export const page: Page = {
+  route: "features/",
+  file: "features/index.html",
+  title: "Capabilities",
+  description:
+    "What Askov can do for your repository: write code, build APIs, and much more.",
+  active: "features",
+  sitemap: true,
+  render(config: SiteConfig): string {
+    return `<section class="page-header">
     <div class="container">
       <h1>Capabilities</h1>
       <p>
@@ -22,7 +25,7 @@ import { capabilities } from "../data/capabilities";
 
   <section class="section">
     <div class="container">
-      <FeatureGrid capabilities={capabilities} />
+      ${featureGrid(capabilities)}
     </div>
   </section>
 
@@ -44,8 +47,9 @@ import { capabilities } from "../data/capabilities";
     </div>
   </section>
 
-  <CallToAction
-    title="Put Askov to work"
-    text="Add AskovBot as a contributor and start building."
-  />
-</BaseLayout>
+  ${callToAction(config, {
+    title: "Put Askov to work",
+    text: "Add AskovBot as a contributor and start building.",
+  })}`;
+  },
+};

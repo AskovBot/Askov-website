@@ -600,4 +600,253 @@ main {
   .page-header {
     padding: 48px 0 8px;
   }
+
+  .lang-switcher {
+    margin-left: 4px;
+    padding-left: 4px;
+  }
+}
+
+/* Language switcher */
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.lang-switcher a,
+.lang-switcher span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  letter-spacing: 0.02em;
+}
+
+.lang-switcher a:hover {
+  color: var(--text);
+  background: var(--bg-muted);
+  text-decoration: none;
+}
+
+.lang-switcher span.active {
+  color: var(--accent);
+}
+
+/* Header state while scrolling */
+.site-header {
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(12, 12, 16, 0.96);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Animated underline on menu links */
+.nav > a:not(.nav-cta) {
+  position: relative;
+}
+
+.nav > a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav > a:not(.nav-cta):hover::after,
+.nav > a:not(.nav-cta).active::after {
+  transform: scaleX(1);
+}
+
+/* Buttons: transition and lift on hover */
+.button {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 92, 138, 0.28);
+}
+
+.button.secondary:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Hero: animated pink glow and floating avatar */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 120%;
+  background:
+    radial-gradient(closest-side, rgba(255, 92, 138, 0.22), transparent 70%),
+    radial-gradient(closest-side at 80% 20%, rgba(255, 92, 138, 0.14), transparent 70%);
+  background-size:
+    70% 100%,
+    50% 100%;
+  background-position:
+    10% 0,
+    90% 0;
+  animation: hero-glow 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero img.avatar {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes hero-glow {
+  from {
+    opacity: 0.7;
+    transform: translateX(-3%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(3%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Feature cards: lift and glowing border on hover */
+.card {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 92, 138, 0.55);
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 92, 138, 0.18),
+    0 0 24px rgba(255, 92, 138, 0.12);
+}
+
+/* Scroll reveal: fade and rise, staggered between cards */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.visible {
+  opacity: 1;
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards;
+}
+
+.grid .card:nth-child(2) {
+  --d: 0.08s;
+}
+
+.grid .card:nth-child(3) {
+  --d: 0.16s;
+}
+
+.grid .card:nth-child(4) {
+  --d: 0.24s;
+}
+
+.steps li:nth-child(2) {
+  --d: 0.08s;
+}
+
+.steps li:nth-child(3) {
+  --d: 0.16s;
+}
+
+.steps li:nth-child(4) {
+  --d: 0.24s;
+}
+
+.faq-item:nth-child(2) {
+  --d: 0.06s;
+}
+
+.faq-item:nth-child(3) {
+  --d: 0.12s;
+}
+
+.faq-item:nth-child(4) {
+  --d: 0.18s;
+}
+
+.faq-item:nth-child(5) {
+  --d: 0.24s;
+}
+
+.faq-item:nth-child(6) {
+  --d: 0.3s;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+  }
+
+  .hero img.avatar {
+    animation: none;
+  }
 }

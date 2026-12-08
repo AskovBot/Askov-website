@@ -1,4 +1,5 @@
-import { baseUrl, escapeHtml, type SiteConfig } from "../site.js";
+import { escapeHtml, type SiteConfig } from "../site.js";
+import { localeUrl, type LocaleStrings, type PageContext } from "../i18n/index.js";
 
 export interface CallToActionOptions {
   title: string;
@@ -7,9 +8,14 @@ export interface CallToActionOptions {
   buttonHref?: string;
 }
 
-export function callToAction(config: SiteConfig, options: CallToActionOptions): string {
-  const buttonLabel = options.buttonLabel ?? "Add Askov to your repository";
-  const buttonHref = options.buttonHref ?? baseUrl(config, "add/");
+export function callToAction(
+  config: SiteConfig,
+  ctx: PageContext,
+  strings: LocaleStrings,
+  options: CallToActionOptions,
+): string {
+  const buttonLabel = options.buttonLabel ?? strings.hero.addButton;
+  const buttonHref = options.buttonHref ?? localeUrl(config, ctx, "add/");
   return `<section class="section">
   <div class="container">
     <div class="cta-banner">

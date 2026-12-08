@@ -65,6 +65,40 @@ SITE_URL=https://askov-website.vercel.app BASE_PATH=/ npm run build
 - `/faq/` — Frequently asked questions
 - `/changelog/` — Release history
 
+## Languages
+
+The site is published in three languages: English (`en`), Portuguese
+(`pt-br`) and Spanish (`es`). The root pages (`/`, `/features/`, ...) are
+the English version. Every page also exists under `/language/<locale>/`,
+for example `/language/pt-br/` (home in Portuguese),
+`/language/pt-br/features/` and `/language/es/docs/`.
+
+- Dictionaries live in `src/i18n/` (`en.ts`, `pt-br.ts`, `es.ts`) with the
+  registry and URL helpers in `src/i18n/index.ts`. The English dictionary
+  holds the canonical copy; the other two are translations of it.
+- `src/build.ts` renders every page in the root English tree and in all
+  three localized trees (28 pages). Components take the page context and
+  the dictionary, so no component is duplicated per language.
+- The header has a language switcher (EN | PT-BR | ES) that links to the
+  same page in the other languages.
+- Each page carries its own `lang` attribute, a localized canonical URL
+  and `hreflang` links to every version (`en`, `pt-BR`, `es`) plus
+  `x-default` pointing at the root English page. The generated
+  `sitemap.xml` lists all localized URLs.
+
+## Design and motion
+
+- Dark theme with pink accent, Inter with an `apple-system` fallback.
+- Entrance animations (fade + slight rise) with staggered delays between
+  cards, hover lift and a glowing border on feature cards, button lift,
+  an animated underline on menu links and an animated pink glow with a
+  gently floating wolf avatar in the hero.
+- Scroll reveal runs on a small inline script in the layout
+  (`IntersectionObserver`, no external library) and the header gains a
+  shadow and stronger blur while scrolling. Anchor scrolling is smooth.
+- All motion respects `prefers-reduced-motion`: animations are disabled
+  and revealed content stays visible.
+
 ## Project structure
 
 ```
@@ -76,7 +110,8 @@ src/
   pages/        Home, Capabilities, Add, Docs, FAQ, Changelog, 404
   components/   layout, header, footer, hero, featureGrid, steps,
                 faq, callToAction
-  data/         capabilities, faq, docs
+  data/         capabilities, faq, docs (locale-aware getters)
+  i18n/         en, pt-br and es dictionaries, locale registry
   styles/       global.css
 public/         askov.jpg, favicon.svg, vercel.json
 vite.config.ts  Vite build (CSS entry, public dir, manifest)

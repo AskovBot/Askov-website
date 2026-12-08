@@ -2,9 +2,15 @@ import { build as viteBuild } from "vite";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { absoluteUrl, loadConfig } from "./site.js";
+import { absoluteUrl, loadConfig, type SiteConfig } from "./site.js";
 import { layout } from "./components/layout.js";
-import { pages } from "./pages.js";
+import { pageDefs, type PageDef } from "./pages.js";
+import {
+  localizedContext,
+  LOCALES,
+  ROOT_CONTEXT,
+  type PageContext,
+} from "./i18n/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
@@ -27,9 +33,32 @@ function findCssFile(): string {
   return entry.file;
 }
 
-function sitemapXml(config: ReturnType<typeof loadConfig>): string {
-  const urls = pages
-    .filter((page) => page.sitemap)
+interface RenderedPage {
+  def: PageDef;
+  ctx: PageContext;
+  route: string;
+  file: string;
+}
+
+function expandPages(): RenderedPage[] {
+  const expanded: RenderedPage[] = [];
+  for (const def of pageDefs) {
+    expanded.push({ def, ctx: ROOT_CONTEXT, route: def.route, file: def.file });
+    for (const locale of LOCALES) {
+      expanded.push({
+        def,
+        ctx: localizedContext(locale),
+        route: `language/${locale}/${def.route}`,
+        file: `language/${locale}/${def.file}`,
+      });
+    }
+  }
+  return expanded;
+}
+
+function sitemapXml(config: SiteConfig, rendered: RenderedPage[]): string {
+  const urls = rendered
+    .filter((page) => page.def.sitemap)
     .map(
       (page) => `  <url>
     <loc>${absoluteUrl(config, page.route)}</loc>
@@ -44,7 +73,7 @@ ${urls}
 `;
 }
 
-function robotsTxt(config: ReturnType<typeof loadConfig>): string {
+function robotsTxt(config: SiteConfig): string {
   return `User-agent: *
 Allow: /
 
@@ -56,21 +85,24 @@ export async function buildSite(): Promise<void> {
   rmSync(distDir, { recursive: true, force: true });
   await viteBuild();
   const config = loadConfig(findCssFile());
-  for (const page of pages) {
+  const rendered = expandPages();
+  for (const page of rendered) {
+    const content = page.def.render(config, page.ctx);
     const html = layout(config, {
-      title: page.title,
-      description: page.description,
-      route: page.route,
-      active: page.active,
-      body: page.render(config),
+      title: content.title,
+      description: content.description,
+      route: page.def.route,
+      ctx: page.ctx,
+      active: page.def.active,
+      body: content.body,
     });
     const outPath = join(distDir, page.file);
     mkdirSync(dirname(outPath), { recursive: true });
     writeFileSync(outPath, html);
   }
-  writeFileSync(join(distDir, "sitemap.xml"), sitemapXml(config));
+  writeFileSync(join(distDir, "sitemap.xml"), sitemapXml(config, rendered));
   writeFileSync(join(distDir, "robots.txt"), robotsTxt(config));
-  console.log(`Built ${pages.length} pages into ${distDir}`);
+  console.log(`Built ${rendered.length} pages into ${distDir}`);
   console.log(`Site: ${config.siteUrl}${config.base}`);
 }
 

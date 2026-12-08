@@ -1,55 +1,57 @@
-import type { Page } from "../pages.js";
+import type { PageDef } from "../pages.js";
 import type { SiteConfig } from "../site.js";
+import { stringsFor, type PageContext } from "../i18n/index.js";
 import { featureGrid } from "../components/featureGrid.js";
 import { callToAction } from "../components/callToAction.js";
-import { capabilities } from "../data/capabilities.js";
+import { capabilitiesFor } from "../data/capabilities.js";
 
-export const page: Page = {
+export const page: PageDef = {
   route: "features/",
   file: "features/index.html",
-  title: "Capabilities",
-  description:
-    "What Askov can do for your repository: write code, build APIs, and much more.",
   active: "features",
   sitemap: true,
-  render(config: SiteConfig): string {
-    return `<section class="page-header">
+  render(config: SiteConfig, ctx: PageContext) {
+    const strings = stringsFor(ctx.locale);
+    const features = strings.features;
+    return {
+      title: features.title,
+      description: features.description,
+      body: `<section class="page-header">
     <div class="container">
-      <h1>Capabilities</h1>
+      <h1>${features.heading}</h1>
       <p>
-        Askov is built to be useful from day one — and to keep up as your
-        project grows.
+        ${features.intro}
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      ${featureGrid(capabilities)}
+      ${featureGrid(capabilitiesFor(ctx.locale))}
     </div>
   </section>
 
   <section class="section muted">
     <div class="container">
-      <h2>Built for GitHub</h2>
+      <h2>${features.builtTitle}</h2>
       <p class="section-intro">
-        Askov lives on GitHub and works inside your repositories — no external
-        dashboards, no extra tooling to learn.
+        ${features.builtIntro}
       </p>
       <div class="cta-row">
         <a
           class="button"
           href="https://github.com/AskovBot"
           target="_blank"
-          rel="noreferrer">Visit Askov on GitHub</a
+          rel="noreferrer">${features.visitGithub}</a
         >
       </div>
     </div>
   </section>
 
-  ${callToAction(config, {
-    title: "Put Askov to work",
-    text: "Add AskovBot as a contributor and start building.",
-  })}`;
+  ${callToAction(config, ctx, strings, {
+    title: features.ctaTitle,
+    text: features.ctaText,
+  })}`,
+    };
   },
 };

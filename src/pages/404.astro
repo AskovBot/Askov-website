@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you are looking for does not exist on the Askov website."
+>
+  <section class="not-found">
+    <div class="container">
+      <p class="code">404</p>
+      <h1>Page not found</h1>
+      <p class="lead">
+        This page does not exist — or it may have moved.
+      </p>
+      <div class="cta-row">
+        <a class="button" href={`${base}`}>Back to home</a>
+        <a
+          class="button secondary"
+          href="https://github.com/AskovBot"
+          target="_blank"
+          rel="noreferrer">Visit Askov on GitHub</a
+        >
+      </div>
+    </div>
+  </section>
+</BaseLayout>

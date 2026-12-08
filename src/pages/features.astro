@@ -1,26 +1,28 @@
 ---
-import Layout from "../components/Layout.astro";
-import CapabilityCard from "../components/CapabilityCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import CallToAction from "../components/CallToAction.astro";
 import { capabilities } from "../data/capabilities";
 ---
 
-<Layout
+<BaseLayout
   title="Capabilities"
   description="What Askov can do for your repository: write code, build APIs, and much more."
   active="features"
 >
-  <section class="section">
+  <section class="page-header">
     <div class="container">
-      <h2>Capabilities</h2>
-      <p class="section-intro">
+      <h1>Capabilities</h1>
+      <p>
         Askov is built to be useful from day one — and to keep up as your
         project grows.
       </p>
-      <div class="grid">
-        {capabilities.map((cap) => (
-          <CapabilityCard title={cap.title} description={cap.description} />
-        ))}
-      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <FeatureGrid capabilities={capabilities} />
     </div>
   </section>
 
@@ -41,4 +43,9 @@ import { capabilities } from "../data/capabilities";
       </div>
     </div>
   </section>
-</Layout>
+
+  <CallToAction
+    title="Put Askov to work"
+    text="Add AskovBot as a contributor and start building."
+  />
+</BaseLayout>

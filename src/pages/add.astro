@@ -1,46 +1,49 @@
 ---
-import Layout from "../components/Layout.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Steps from "../components/Steps.astro";
+import CallToAction from "../components/CallToAction.astro";
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
 ---
 
-<Layout
+<BaseLayout
   title="Add Askov"
   description="How to add AskovBot as a contributor to your GitHub repository, step by step."
   active="add"
 >
-  <section class="section">
+  <section class="page-header">
     <div class="container">
-      <h2>Add Askov to your repository</h2>
-      <p class="section-intro">
+      <h1>Add Askov to your repository</h1>
+      <p>
         Adding Askov takes less than a minute. You only need access to your
         repository settings.
       </p>
-      <ol class="steps">
-        <li>
-          <strong>Open your repository on GitHub</strong>
-          <p>Go to the repository where you want Askov to work.</p>
-        </li>
-        <li>
-          <strong>Go to Settings, then Collaborators</strong>
-          <p>
-            In the repository sidebar, open <strong>Settings</strong> and then
-            <strong>Collaborators</strong>.
-          </p>
-        </li>
-        <li>
-          <strong>Add AskovBot</strong>
-          <p>
-            Click <strong>Add people</strong>, search for
-            <code>AskovBot</code>, select it, and confirm the invitation.
-          </p>
-        </li>
-        <li>
-          <strong>Done</strong>
-          <p>
-            Once the invitation is accepted, Askov is part of your repository
-            and ready to work.
-          </p>
-        </li>
-      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Steps
+        steps={[
+          {
+            title: "Open your repository on GitHub",
+            text: "Go to the repository where you want Askov to work.",
+          },
+          {
+            title: "Go to Settings, then Collaborators",
+            text: "In the repository sidebar, open Settings and then Collaborators.",
+          },
+          {
+            title: "Add AskovBot",
+            text: "Click Add people, search for AskovBot, select it, and confirm the invitation.",
+          },
+          {
+            title: "Done",
+            text: "Once the invitation is accepted, Askov is part of your repository and ready to work.",
+          },
+        ]}
+      />
       <div class="cta-row" style="margin-top: 40px;">
         <a
           class="button"
@@ -51,4 +54,11 @@ import Layout from "../components/Layout.astro";
       </div>
     </div>
   </section>
-</Layout>
+
+  <CallToAction
+    title="Questions about adding Askov?"
+    text="Check the docs and the FAQ for the full walkthrough."
+    buttonLabel="Read the docs"
+    buttonHref={`${base}docs/`}
+  />
+</BaseLayout>

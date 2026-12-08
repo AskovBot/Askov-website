@@ -1,0 +1,1 @@
+{"rewrites":[{"destination":"/index.html","source":"/Askov-website/"},{"destination":"/:page/index.html","source":"/Askov-website/:page/"},{"destination":"/:path*","source":"/Askov-website/:path*"}]}

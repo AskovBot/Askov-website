@@ -121,6 +121,15 @@ export const ptBr: LocaleStrings = {
     intro: "Histórico de versões do Askov e deste site.",
     entries: [
       {
+        version: "0.2.0",
+        date: "8 de dezembro de 2026",
+        datetime: "2026-12-08",
+        items: [
+          "O Askov agora é um GitHub App — instale pela página Adicionar.",
+          "Redesign profissional completo de todo o site.",
+        ],
+      },
+      {
         version: "0.1.0",
         date: "7 de dezembro de 2026",
         datetime: "2026-12-07",

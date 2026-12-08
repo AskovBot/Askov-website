@@ -121,6 +121,15 @@ export const es: LocaleStrings = {
     intro: "Historial de versiones de Askov y de este sitio web.",
     entries: [
       {
+        version: "0.2.0",
+        date: "8 de diciembre de 2026",
+        datetime: "2026-12-08",
+        items: [
+          "Askov ahora es una GitHub App — instálala desde la página Añadir.",
+          "Rediseño profesional completo de todo el sitio.",
+        ],
+      },
+      {
         version: "0.1.0",
         date: "7 de diciembre de 2026",
         datetime: "2026-12-07",

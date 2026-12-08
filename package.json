@@ -1,0 +1,1 @@
+{"dependencies":{"astro":"^5.13.0"},"description":"Website for Askov — a bot for GitHub.","devDependencies":{"@astrojs/check":"^0.9.4","typescript":"^5.7.0"},"engines":{"node":">=18.17"},"name":"askov-website","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview","typecheck":"astro check"},"type":"module","version":"0.1.0"}

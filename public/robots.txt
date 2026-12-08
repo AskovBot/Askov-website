@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://askovbot.github.io/Askov-website/sitemap.xml

@@ -90,6 +90,12 @@ export function layout(config: SiteConfig, options: LayoutOptions): string {
     <meta name="theme-color" content="#0c0c10" />
     <link rel="icon" type="image/svg+xml" href="${config.base}favicon.svg" />
     <link rel="apple-touch-icon" href="${config.base}askov.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Askov" />
     <meta property="og:title" content="${title}" />

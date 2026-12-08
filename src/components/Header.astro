@@ -1,0 +1,29 @@
+---
+import type { NavPage } from "../layouts/BaseLayout.astro";
+
+interface Props {
+  active?: NavPage;
+}
+
+const { active } = Astro.props;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={`${base}`} aria-label="Askov — home">
+      <img src={`${base}askov.jpg`} alt="Askov" width="36" height="36" />
+      <span>Askov</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href={`${base}`} class={active === "home" ? "active" : undefined}>Home</a>
+      <a href={`${base}features/`} class={active === "features" ? "active" : undefined}>Capabilities</a>
+      <a href={`${base}docs/`} class={active === "docs" ? "active" : undefined}>Docs</a>
+      <a href={`${base}faq/`} class={active === "faq" ? "active" : undefined}>FAQ</a>
+      <a href={`${base}changelog/`} class={active === "changelog" ? "active" : undefined}>Changelog</a>
+      <a href={`${base}add/`} class="nav-cta">Add Askov</a>
+      <a href="https://github.com/AskovBot" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>

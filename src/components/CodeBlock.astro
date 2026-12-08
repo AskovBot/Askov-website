@@ -1,0 +1,21 @@
+---
+interface Props {
+  title?: string;
+  language?: string;
+  code: string;
+}
+
+const { title, language, code } = Astro.props;
+---
+
+<figure class="codeblock">
+  {
+    (title || language) && (
+      <figcaption class="codeblock-header">
+        <span>{title ?? ""}</span>
+        <span>{language ?? ""}</span>
+      </figcaption>
+    )
+  }
+  <pre><code>{code}</code></pre>
+</figure>
